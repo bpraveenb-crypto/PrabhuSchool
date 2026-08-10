@@ -13,38 +13,51 @@
         nav a { color: white; text-decoration: none; padding: 6px 14px; font-weight: bold; border-radius: 4px; }
         nav a:hover, nav a.active { background: #0056b3; }
 
-        /* Two-Column Layout */
         .layout { display: flex; height: calc(100vh - 110px); min-height: 500px; }
 
-        /* Left Sidebar (Folder Tree) */
-        .sidebar { width: 320px; background: #ffffff; border-right: 1px solid #ccc; padding: 15px; overflow-y: auto; }
+        /* Left Sidebar */
+        .sidebar { width: 340px; background: #ffffff; border-right: 1px solid #ccc; padding: 15px; overflow-y: auto; }
         .sidebar h3 { color: #0056b3; margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid #0056b3; padding-bottom: 5px; }
 
-        /* Tree Structure Styling */
         ul.tree { list-style: none; padding-left: 0; }
-        ul.tree ul { list-style: none; padding-left: 20px; display: none; } /* Hidden by default */
-        ul.tree ul.open { display: block; } /* Expanded state */
+        ul.tree ul { list-style: none; padding-left: 18px; display: none; }
+        ul.tree ul.open { display: block; }
 
-        .folder-title { cursor: pointer; font-weight: bold; padding: 6px 8px; border-radius: 4px; display: block; user-select: none; }
+        .folder-title { cursor: pointer; font-weight: bold; padding: 5px 6px; border-radius: 4px; display: block; user-select: none; font-size: 14px; color: #222; }
         .folder-title:hover { background-color: #e9ecef; }
         .folder-title::before { content: "📁 "; }
         .folder-title.open-folder::before { content: "📂 "; }
 
-        .file-item { display: block; padding: 5px 8px 5px 24px; color: #0056b3; text-decoration: none; font-size: 14px; border-radius: 4px; cursor: pointer; }
+        .file-item { display: block; padding: 4px 6px 4px 20px; color: #0056b3; text-decoration: none; font-size: 13px; border-radius: 4px; cursor: pointer; }
         .file-item:hover { background-color: #e2e6ea; }
         .file-item.video::before { content: "▶️ "; }
         .file-item.paper::before { content: "📄 "; }
         .file-item.key::before { content: "🔑 "; }
+        .file-item.mcq::before { content: "📝 "; }
 
-        /* Right Viewer Content Area */
+        /* Right Content Viewer */
         .main-content { flex: 1; padding: 25px; overflow-y: auto; background: #f8f9fa; }
         .viewer-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .viewer-card h2 { color: #0056b3; margin-bottom: 15px; }
+        .viewer-card h2 { color: #0056b3; margin-bottom: 15px; border-bottom: 2px solid #0056b3; padding-bottom: 8px; }
 
-        .video-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; margin-top: 15px; }
+        .video-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
         .video-wrapper iframe { width: 100%; height: 100%; border: none; }
 
-        .placeholder-text { color: #666; font-style: italic; text-align: center; padding: 50px 0; }
+        /* MCQ Quiz Styling */
+        .question-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 6px; padding: 15px; margin-bottom: 15px; }
+        .question-title { font-weight: bold; margin-bottom: 10px; font-size: 15px; color: #222; }
+        
+        .option-label { display: block; background: #fff; border: 1px solid #ccc; padding: 8px 12px; margin-bottom: 6px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .option-label:hover { background: #eef4fc; }
+        .option-label input { margin-right: 8px; }
+
+        .correct-answer { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+        .wrong-answer { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+
+        .btn-submit { background: #0056b3; color: white; border: none; padding: 10px 20px; font-size: 15px; font-weight: bold; border-radius: 5px; cursor: pointer; display: block; margin-top: 15px; }
+        .btn-submit:hover { opacity: 0.9; }
+
+        .result-box { display: none; background: #e8f4fd; border: 2px solid #0056b3; padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px; font-size: 16px; font-weight: bold; color: #0056b3; }
 
         @media (max-width: 768px) {
             .layout { flex-direction: column; height: auto; }
@@ -73,43 +86,30 @@
             <h3>Class 9 Explorer</h3>
             <ul class="tree">
                 
-                <!-- LESSON 1 FOLDER -->
+                <!-- LESSON 1 -->
                 <li>
                     <span class="folder-title" onclick="toggleFolder(this)">Lesson 1: Real Numbers</span>
                     <ul>
                         <li>
                             <span class="folder-title" onclick="toggleFolder(this)">Video Lectures</span>
                             <ul>
-                                <li><a class="file-item video" onclick="loadVideo('Lesson 1: Introduction Part 1', 'YOUR_YOUTUBE_ID_1')">Part 1: Intro</a></li>
-                                <li><a class="file-item video" onclick="loadVideo('Lesson 1: Exercises Part 2', 'YOUR_YOUTUBE_ID_2')">Part 2: Practice</a></li>
+                                <li>
+                                    <span class="folder-title" onclick="toggleFolder(this)">Intro</span>
+                                    <ul>
+                                        <li><a class="file-item video" onclick="loadSingleVideo('Video 1: Basics', 'YOUR_YOUTUBE_ID_1')">Video 1: Basics</a></li>
+                                    </ul>
+                                </li>
                             </ul>
                         </li>
-                        <li>
-                            <span class="folder-title" onclick="toggleFolder(this)">Assessments</span>
-                            <ul>
-                                <li><a class="file-item paper" href="materials/class9_L1_Q.pdf" target="_blank">Question Paper</a></li>
-                                <li><a class="file-item key" onclick="openSecretKey('materials/class9_L1_K.pdf', '9101')">Answer Key</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </li>
 
-                <!-- LESSON 2 FOLDER -->
-                <li>
-                    <span class="folder-title" onclick="toggleFolder(this)">Lesson 2: Polynomials</span>
-                    <ul>
-                        <li>
-                            <span class="folder-title" onclick="toggleFolder(this)">Video Lectures</span>
-                            <ul>
-                                <li><a class="file-item video" onclick="loadVideo('Lesson 2: Basic Concepts', 'YOUR_YOUTUBE_ID_3')">Part 1: Concepts</a></li>
-                                <li><a class="file-item video" onclick="loadVideo('Lesson 2: Advanced Problems', 'YOUR_YOUTUBE_ID_4')">Part 2: Numerical Solutions</a></li>
-                            </ul>
-                        </li>
+                        <!-- ASSESSMENTS FOLDER -->
                         <li>
                             <span class="folder-title" onclick="toggleFolder(this)">Assessments</span>
                             <ul>
-                                <li><a class="file-item paper" href="materials/class9_L2_Q.pdf" target="_blank">Question Paper</a></li>
-                                <li><a class="file-item key" onclick="openSecretKey('materials/class9_L2_K.pdf', '9201')">Answer Key</a></li>
+                                <!-- MCQ Quiz Link -->
+                                <li><a class="file-item mcq" onclick="loadMcqQuiz('Lesson 1: Practice Test', mcqDataLesson1)">Online MCQ Test</a></li>
+                                <li><a class="file-item paper" href="materials/class9_L1_Q.pdf" target="_blank">Question Paper (PDF)</a></li>
+                                <li><a class="file-item key" onclick="openSecretKey('materials/class9_L1_K.pdf', '9101')">Answer Key</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -121,9 +121,9 @@
         <!-- RIGHT SIDE CONTENT VIEWER -->
         <div class="main-content">
             <div class="viewer-card">
-                <h2 id="video-title">Select a video from the left menu</h2>
-                <div id="video-container">
-                    <p class="placeholder-text">Click on any video link in the sidebar to display and watch it here.</p>
+                <h2 id="view-header">Select an item from the left menu</h2>
+                <div id="content-container">
+                    <p style="color: #666; text-align: center; padding: 50px 0;">Click on a video link or Online MCQ Test in the sidebar to load it here.</p>
                 </div>
             </div>
         </div>
@@ -131,7 +131,25 @@
     </div>
 
     <script>
-        // Folder Expand / Collapse Toggle
+        // MCQ Questions Data for Lesson 1
+        const mcqDataLesson1 = [
+            {
+                id: "q1",
+                question: "1. Which of the following is an irrational number?",
+                options: ["A) 0.5", "B) √2", "C) √4", "D) 3/4"],
+                values: ["A", "B", "C", "D"],
+                answer: "B"
+            },
+            {
+                id: "q2",
+                question: "2. What is the value of 5² × 5³?",
+                options: ["A) 5⁵", "B) 5⁶", "C) 25⁵", "D) 5¹"],
+                values: ["A", "B", "C", "D"],
+                answer: "A"
+            }
+        ];
+
+        // Folder Expand/Collapse
         function toggleFolder(element) {
             const nestedList = element.nextElementSibling;
             if (nestedList) {
@@ -140,23 +158,78 @@
             }
         }
 
-        // Load YouTube Video dynamically into the viewer on the right
-        function loadVideo(title, videoId) {
-            document.getElementById('video-title').textContent = title;
-            const container = document.getElementById('video-container');
-            container.innerHTML = `
+        // Display Single Video
+        function loadSingleVideo(title, videoId) {
+            document.getElementById('view-header').textContent = title;
+            document.getElementById('content-container').innerHTML = `
                 <div class="video-wrapper">
-                    <iframe 
-                        src="https://www.youtube.com/embed/${videoId}?autoplay=0" 
-                        title="${title}" 
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
+                    <iframe src="https://www.youtube.com/embed/${videoId}?autoplay=0" allowfullscreen></iframe>
                 </div>
             `;
         }
 
-        // Passcode Protection Prompt for Answer Keys
+        // Dynamically Load MCQ Quiz into the Viewer
+        function loadMcqQuiz(title, quizQuestions) {
+            document.getElementById('view-header').textContent = title;
+            const container = document.getElementById('content-container');
+
+            let html = `<div id="result" class="result-box"></div><form id="quizForm">`;
+
+            quizQuestions.forEach(q => {
+                html += `
+                    <div class="question-card">
+                        <div class="question-title">${q.question}</div>
+                `;
+                q.options.forEach((optText, index) => {
+                    const val = q.values[index];
+                    html += `
+                        <label class="option-label">
+                            <input type="radio" name="${q.id}" value="${val}"> ${optText}
+                        </label>
+                    `;
+                });
+                html += `</div>`;
+            });
+
+            html += `<button type="button" class="btn-submit" onclick="gradeQuiz()">Submit Exam</button></form>`;
+            container.innerHTML = html;
+
+            // Save question key reference globally for grading
+            window.activeQuiz = quizQuestions;
+        }
+
+        // Grade MCQ Quiz and Reveal Answers
+        function gradeQuiz() {
+            let score = 0;
+            const questions = window.activeQuiz;
+
+            questions.forEach(q => {
+                const selectedOption = document.querySelector(`input[name="${q.id}"]:checked`);
+                const allOptions = document.querySelectorAll(`input[name="${q.id}"]`);
+
+                allOptions.forEach(opt => {
+                    if (opt.value === q.answer) {
+                        opt.parentElement.classList.add('correct-answer');
+                    }
+                    opt.disabled = true;
+                });
+
+                if (selectedOption) {
+                    if (selectedOption.value === q.answer) {
+                        score++;
+                    } else {
+                        selectedOption.parentElement.classList.add('wrong-answer');
+                    }
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `Exam Completed! Your Score: ${score} / ${questions.length}`;
+            document.querySelector('.btn-submit').style.display = 'none';
+        }
+
+        // Secret code protection for answer keys
         function openSecretKey(fileUrl, requiredCode) {
             const userInput = prompt("Please enter the secret code for this Answer Key:");
             if (userInput === requiredCode) {
